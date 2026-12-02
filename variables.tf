@@ -209,6 +209,21 @@ variable "master_logging" {
   default = {}
 }
 
+variable "master_resource_id" {
+  description = <<EOF
+  String Standart config resource for master. Consists of 3 parts
+  1. Type
+    s - Standart ratio of RAM to CPU, 4 to 1 (min s-c2-m8 )
+    m - RAM Optimiz ratio of RAM to CPU, 8 to 1 (min m-c2-m16)
+    c - CPU Optimiz ratio of RAM to CPU, 2 to 1 (min c-c4-m8)
+  2. Value CPU
+  3. Vaule RAM
+  Default value s-c2-m8
+  EOF
+  type        = string
+  default     = "s-c2-m8"
+}
+
 variable "master_labels" {
   description = "Set of key/value label pairs to assign Kubernetes master nodes."
   type        = map(string)

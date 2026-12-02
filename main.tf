@@ -96,6 +96,11 @@ resource "yandex_kubernetes_cluster" "kube_cluster" {
       audit_enabled              = var.master_logging.enabled_audit
       log_group_id               = var.master_logging.log_group_id
     }
+    scale_policy {
+      auto_scale {
+        min_resource_preset_id = var.master_resource_id
+      }
+    }
   }
 
   timeouts {
