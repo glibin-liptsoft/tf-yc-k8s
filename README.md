@@ -143,9 +143,9 @@ export YC_FOLDER_ID=$(yc config get folder-id)
 
 | Name | Version |
 |------|---------|
-| <a name="provider_random"></a> [random](#provider\_random) | > 3.3 |
-| <a name="provider_time"></a> [time](#provider\_time) | > 0.9 |
-| <a name="provider_yandex"></a> [yandex](#provider\_yandex) | >= 0.108 |
+| <a name="provider_random"></a> [random](#provider\_random) | 3.9.1 |
+| <a name="provider_time"></a> [time](#provider\_time) | 0.14.2 |
+| <a name="provider_yandex"></a> [yandex](#provider\_yandex) | 0.257.0 |
 
 ## Modules
 
@@ -218,6 +218,7 @@ No modules.
 | <a name="input_master_locations"></a> [master\_locations](#input\_master\_locations) | List of locations where the cluster will be created. If the list contains only one<br/>location, a zonal cluster will be created; if there are three locations, this will create a regional cluster.<br/><br/>Note: The master locations list may only have ONE or THREE locations. | <pre>list(object({<br/>    zone      = string<br/>    subnet_id = string<br/>  }))</pre> | n/a | yes |
 | <a name="input_master_logging"></a> [master\_logging](#input\_master\_logging) | (Optional) Master logging options. | <pre>object({<br/>    enabled                = optional(bool, true)<br/>    folder_id              = optional(string, null)<br/>    enabled_kube_apiserver = optional(bool, true)<br/>    enabled_autoscaler     = optional(bool, true)<br/>    enabled_events         = optional(bool, true)<br/>    enabled_audit          = optional(bool, true)<br/>    log_group_id           = optional(string, null)<br/>  })</pre> | `{}` | no |
 | <a name="input_master_maintenance_windows"></a> [master\_maintenance\_windows](#input\_master\_maintenance\_windows) | List of structures that specifies maintenance windows,<br/>    when auto update for the master is allowed.<br/><br/>    Example:<pre>master_maintenance_windows = [<br/>      {<br/>        day        = "monday"<br/>        start_time = "23:00"<br/>        duration   = "3h"<br/>      }<br/>    ]</pre> | `list(map(string))` | `[]` | no |
+| <a name="input_master_resource_id"></a> [master\_resource\_id](#input\_master\_resource\_id) | String Standart config resource for master. Consists of 3 parts<br/>  1. Type<br/>    s - Standart ratio of RAM to CPU, 4 to 1 (min s-c2-m8 )<br/>    m - RAM Optimiz ratio of RAM to CPU, 8 to 1 (min m-c2-m16)<br/>    c - CPU Optimiz ratio of RAM to CPU, 2 to 1 (min c-c4-m8)<br/>  2. Value CPU<br/>  3. Vaule RAM<br/>  Default value s-c2-m8 | `string` | `"s-c2-m8"` | no |
 | <a name="input_master_service_account_id"></a> [master\_service\_account\_id](#input\_master\_service\_account\_id) | Existing service account ID for control plane. | `string` | `null` | no |
 | <a name="input_network_acceleration_type"></a> [network\_acceleration\_type](#input\_network\_acceleration\_type) | Network acceleration type for the Kubernetes node group | `string` | `"standard"` | no |
 | <a name="input_network_id"></a> [network\_id](#input\_network\_id) | The ID of the cluster network. | `string` | n/a | yes |
